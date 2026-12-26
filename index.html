@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABI AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #123c61, #020611 65%);
+  color: #e9faff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.container {
+  width: 90%;
+  max-width: 430px;
+  text-align: center;
+  padding: 25px;
+}
+h1 {
+  color: #55eaff;
+  font-size: 42px;
+  letter-spacing: 8px;
+  text-shadow: 0 0 20px #00cfff;
+}
+.orb {
+  width: 170px;
+  height: 170px;
+  margin: 35px auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, #b9ffff, #00aaff 35%, #06336b 70%);
+  box-shadow: 0 0 30px #00cfff, 0 0 80px #0077ff;
+  animation: pulse 2s infinite alternate;
+}
+@keyframes pulse {
+  from { transform: scale(.95); }
+  to { transform: scale(1.08); }
+}
+p { color: #9ac9dc; }
+input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 25px;
+  border: 1px solid #00cfff;
+  background: #071629;
+  color: white;
+  outline: none;
+}
+button {
+  margin-top: 15px;
+  padding: 13px 30px;
+  border: 0;
+  border-radius: 25px;
+  background: #00cfff;
+  color: #00111c;
+  font-weight: bold;
+  cursor: pointer;
+}
+#reply {
+  margin-top: 25px;
+  min-height: 45px;
+  line-height: 1.5;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>ABI AI</h1>
+  <div class="orb"></div>
+  <h2>Your Personal AI Companion</h2>
+  <p>Hello! I am ABI. Your futuristic AI companion.</p>
+  <input id="message" placeholder="Talk to ABI...">
+  <button onclick="talk()">SEND</button>
+  <div id="reply">ABI is ready...</div>
+</div>
+<script>
+function talk() {
+  const msg = document.getElementById("message").value;
+  const reply = document.getElementById("reply");
+  if (!msg.trim()) {
+    reply.innerText = "Tell me something!";
+    return;
+  }
+  reply.innerText = "You said: " + msg +
+    "\n\nABI: Hello! I am here with you.";
+  document.getElementById("message").value = "";
+}
+</script>
+</body>
+</html>
