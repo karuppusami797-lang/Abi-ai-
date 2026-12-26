@@ -52,7 +52,7 @@ input {
   color: white;
   outline: none;
 }
-button {
+button {<button onclick="startListening()">🎙️ TALK TO ABI</button>
   margin-top: 15px;
   padding: 13px 30px;
   border: 0;
@@ -92,5 +92,22 @@ function talk() {
   document.getElementById("message").value = "";
 }
 </script>
+function startListening() {
+  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  recognition.lang = "ta-IN";
+  recognition.onresult = function(event) {
+    document.getElementById("message").value =
+      event.results[0][0].transcript;
+    talk();
+  };
+  recognition.start();
+}
+
+function speak(text) {
+  const voice = new SpeechSynthesisUtterance(text);
+  voice.lang = "ta-IN";
+  speechSynthesis.speak(voice);
+}
+  
 </body>
 </html>
