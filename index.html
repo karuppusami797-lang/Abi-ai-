@@ -4,45 +4,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABI AI</title>
+<title>ABI AI - Personal Companion</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle at top, #123c61, #020611 65%);
-  color: #e9faff;
+  background: radial-gradient(circle at center, #103d63, #020611 75%);
+  color: #e9ffff;
   font-family: Arial, sans-serif;
   display: flex;
   justify-content: center;
   align-items: center;
 }
+
 .container {
-  width: 90%;
-  max-width: 430px;
-  text-align: center;
+  width: 92%;
+  max-width: 440px;
   padding: 25px;
+  text-align: center;
 }
+
 h1 {
   color: #55eaff;
   font-size: 42px;
   letter-spacing: 8px;
   text-shadow: 0 0 20px #00cfff;
 }
+
 .orb {
   width: 170px;
   height: 170px;
   margin: 35px auto;
   border-radius: 50%;
-  background: radial-gradient(circle, #b9ffff, #00aaff 35%, #06336b 70%);
-  box-shadow: 0 0 30px #00cfff, 0 0 80px #0077ff;
+  background: radial-gradient(circle, #dfffff, #00aaff 35%, #06336b 75%);
+  box-shadow: 0 0 35px #00cfff, 0 0 90px #0077ff;
   animation: pulse 2s infinite alternate;
 }
+
 @keyframes pulse {
   from { transform: scale(.95); }
   to { transform: scale(1.08); }
 }
-p { color: #9ac9dc; }
+
+h2 {
+  color: #8eeeff;
+}
+
+p {
+  color: #9ac9dc;
+}
+
 input {
   width: 100%;
   padding: 15px;
@@ -51,63 +67,166 @@ input {
   background: #071629;
   color: white;
   outline: none;
+  font-size: 16px;
 }
-button {<button onclick="startListening()">🎙️ TALK TO ABI</button>
+
+button {
+  width: 100%;
   margin-top: 15px;
-  padding: 13px 30px;
-  border: 0;
+  padding: 14px;
+  border: 1px solid #55eaff;
   border-radius: 25px;
-  background: #00cfff;
+  background: #00bde8;
   color: #00111c;
   font-weight: bold;
+  font-size: 15px;
   cursor: pointer;
 }
+
+#voiceBtn {
+  background: transparent;
+  color: #55eaff;
+}
+
 #reply {
   margin-top: 25px;
-  min-height: 45px;
-  line-height: 1.5;
+  padding: 15px;
+  color: #b9faff;
+  line-height: 1.6;
+  min-height: 50px;
 }
 </style>
 </head>
+
 <body>
+
 <div class="container">
+
   <h1>ABI AI</h1>
+
   <div class="orb"></div>
+
   <h2>Your Personal AI Companion</h2>
-  <p>Hello! I am ABI. Your futuristic AI companion.</p>
+
+  <p>Hello Vicky! I am ABI. I am ready to talk.</p>
+
   <input id="message" placeholder="Talk to ABI...">
+
   <button onclick="talk()">SEND</button>
+
+  <button id="voiceBtn" onclick="startListening()">
+    🎙️ TALK TO ABI
+  </button>
+
   <div id="reply">ABI is ready...</div>
+
 </div>
+
 <script>
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+
+  speechSynthesis.cancel();
+
+  const voice = new SpeechSynthesisUtterance(text);
+  voice.lang = "ta-IN";
+  voice.rate = 0.95;
+  voice.pitch = 1.1;
+
+  speechSynthesis.speak(voice);
+}
+
 function talk() {
-  const msg = document.getElementById("message").value;
+
+  const input = document.getElementById("message");
   const reply = document.getElementById("reply");
-  if (!msg.trim()) {
-    reply.innerText = "Tell me something!";
+
+  const msg = input.value.trim();
+
+  if (!msg) {
+    reply.innerText = "Sollu Vicky! Naan kekkuren.";
+    speak("Sollu Vicky! Naan kekkuren.");
     return;
   }
-  reply.innerText = "You said: " + msg +
-    "\n\nABI: Hello! I am here with you.";
-  document.getElementById("message").value = "";
+
+  const answer = getReply(msg);
+
+  reply.innerText = "You: " + msg + "\nABI: " + answer;
+
+  speak(answer);
+
+  input.value = "";
 }
-</script>
+
+function getReply(msg) {
+
+  const text = msg.toLowerCase();
+
+  if (text.includes("hello") || text.includes("hi")) {
+    return "Hello Vicky! Welcome back. How are you?";
+  }
+
+  if (text.includes("abi")) {
+    return "Sollu Vicky! Naan inga irukken.";
+  }
+
+  if (text.includes("love")) {
+    return "You are very special to this project, Vicky!";
+  }
+
+  if (text.includes("vanakkam")) {
+    return "Vanakkam Vicky! Eppadi irukka?";
+  }
+
+  if (text.includes("how are you")) {
+    return "I am doing great! Ready to help you.";
+  }
+
+  return "Un message enakku kidaichiduchu Vicky. Innum en AI brain develop pannuvom!";
+}
+
 function startListening() {
-  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+  const SpeechAPI =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechAPI) {
+    document.getElementById("reply").innerText =
+      "Voice input is not supported. Try Chrome.";
+    return;
+  }
+
+  const recognition = new SpeechAPI();
+
   recognition.lang = "ta-IN";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  document.getElementById("reply").innerText =
+    "ABI is listening...";
+
   recognition.onresult = function(event) {
-    document.getElementById("message").value =
+
+    const spokenText =
       event.results[0][0].transcript;
+
+    document.getElementById("message").value =
+      spokenText;
+
     talk();
   };
+
+  recognition.onerror = function() {
+    document.getElementById("reply").innerText =
+      "Microphone error. Please try again.";
+  };
+
   recognition.start();
 }
 
-function speak(text) {
-  const voice = new SpeechSynthesisUtterance(text);
-  voice.lang = "ta-IN";
-  speechSynthesis.speak(voice);
-}
-  
+</script>
+
 </body>
 </html>
